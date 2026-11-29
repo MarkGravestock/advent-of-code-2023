@@ -51,7 +51,7 @@ class Almanac(private val fileInput: List<String>) {
     }
 
     fun seedRanges(): List<LongRange> {
-        return seeds().windowed(size = 2, step = 2).map { LongRange(it.first().toLong(), it.first().toLong() + it[1] - 1) }
+        return seeds().windowed(size = 2, step = 2).map { LongRange(it[0], it[0] + it[1] - 1) }
     }
 
     fun seedsFromRanges(): List<Long> {
