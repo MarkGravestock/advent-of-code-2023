@@ -1,30 +1,32 @@
 plugins {
-    kotlin("jvm") version "1.9.20"
+    alias(libs.plugins.kotlin.jvm)
+}
+
+sourceSets {
+    main {
+        kotlin.srcDir("src/main/kotlin")
+    }
+    test {
+        kotlin.srcDir("src/test/kotlin")
+    }
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
-
-
-repositories {
-    mavenCentral()
-}
-
-val kotestVersion = "5.8.0"
 
 dependencies {
-    testImplementation("io.kotest:kotest-assertions-core-jvm:$kotestVersion")
-    testImplementation(libs.kotest.runner.junit5)
-}
-
-tasks {
-    wrapper {
-        gradleVersion = "8.13"
-    }
+    testImplementation(libs.kotest.assertions.core)
+    testImplementation(libs.kotest.assertions.table)
+    testImplementation(libs.kotest.runner.junit6)
 }
 
 tasks.test {
     useJUnitPlatform()
 }
 
+tasks {
+    wrapper {
+        gradleVersion = "9.9.3"
+    }
+}
